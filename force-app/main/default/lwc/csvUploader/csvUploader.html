@@ -1,0 +1,53 @@
+<template>
+    <lightning-card title="CSV Upload">
+        <div class="slds-p-around_medium">
+            <!-- File Upload -->
+            <lightning-input type="file"
+                             label="Upload CSV"
+                             accept=".csv,text/csv"
+                             onchange={handleFileUpload}>
+            </lightning-input>
+
+            <!-- Preview Table -->
+            <template if:true={previewRows}>
+                <div class="slds-m-top_medium slds-scrollable_x">
+                    <table class="slds-table slds-table_bordered slds-table_cell-buffer">
+                        <thead>
+                            <tr>
+                                <template for:each={headers} for:item="h">
+                                    <th key={h}>{h}</th>
+                                </template>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <template for:each={previewRows} for:item="r">
+                                <tr key={r._rowKey}>
+                                    <template for:each={r._cells} for:item="c">
+                                        <td key={c.key}>{c.value}</td>
+                                    </template>
+                                </tr>
+                            </template>
+                        </tbody>
+                    </table>
+                </div>
+            </template>
+
+            <!-- Upload button -->
+            <div class="slds-m-top_medium">
+                <lightning-button variant="brand"
+                                  label="Upload"
+                                  onclick={handleUpload}
+                                  disabled={isUploadDisabled}>
+                </lightning-button>
+            </div>
+
+            <!-- Spinner -->
+            <template if:true={isLoading}>
+                <div class="slds-m-top_small">
+                    <lightning-spinner alternative-text="Uploading..." size="small"></lightning-spinner>
+                    <span class="slds-m-left_small">Working…</span>
+                </div>
+            </template>
+        </div>
+    </lightning-card>
+</template>

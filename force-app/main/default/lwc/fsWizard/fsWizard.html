@@ -1,0 +1,40 @@
+<template>
+    <lightning-card title="Financial Statement Wizard">
+        <div class="slds-p-around_medium">
+
+            <!-- Progress Indicator -->
+            <lightning-progress-indicator current-step={currentStep} type="path" variant="base">
+                <lightning-progress-step label="Upload CSV" value="1"></lightning-progress-step>
+                <lightning-progress-step label="Variance" value="2"></lightning-progress-step>
+                <lightning-progress-step label="Review Findings" value="3"></lightning-progress-step> <!-- ✅ Changed -->
+                <lightning-progress-step label="WP-514" value="4"></lightning-progress-step>
+            </lightning-progress-indicator>
+
+            <!-- Step 1: CSV Upload -->
+            <template if:true={isStep1}>
+                <c-csv-uploader record-id={recordId} onuploaded={handleCsvUploaded}></c-csv-uploader>
+            </template>
+
+            <!-- Step 2: Variance Dashboard -->
+            <template if:true={isStep2}>
+                <c-variance-dashboard record-id={recordId} onproceed={handleProceedFromDashboard}></c-variance-dashboard>
+            </template>
+
+            <!-- Step 3: Review Findings -->
+            <template if:true={isStep3}>
+                <c-review-list record-id={recordId} onreviewdone={handleReviewDone}></c-review-list>
+                
+                <!-- ✅ Added Next button -->
+                <div class="slds-m-top_medium slds-align_absolute-center">
+                    <lightning-button variant="brand" label="Next" onclick={goToWp514}></lightning-button>
+                </div>
+            </template>
+
+            <!-- Step 4: WP-514 Workpaper -->
+            <template if:true={isStep4}>
+                <c-wp514-button record-id={recordId} ongenerated={handleWpGenerated}></c-wp514-button>
+            </template>
+
+        </div>
+    </lightning-card>
+</template>

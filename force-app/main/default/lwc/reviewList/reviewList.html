@@ -1,0 +1,41 @@
+<template>
+    <lightning-card title="Review Findings">
+        <!-- Show list of reviews -->
+        <template if:true={reviews}>
+            <template for:each={reviews} for:item="rev">
+                <div key={rev.Id} class="slds-box slds-m-around_x-small">
+                    <p>
+                        <b>{rev.Name}</b> — "{rev.Comment__c}" — {rev.Status__c} — {rev.Severity__c}
+                    </p>
+
+                    <div class="slds-m-top_small">
+                        <lightning-button 
+                            label="Approve" 
+                            variant="success" 
+                            onclick={handleApprove} 
+                            data-id={rev.Id}>
+                        </lightning-button>
+                        
+                        <lightning-button 
+                            label="Reject" 
+                            variant="destructive" 
+                            onclick={handleReject} 
+                            data-id={rev.Id}
+                            class="slds-m-left_x-small">
+                        </lightning-button>
+                    </div>
+                </div>
+            </template>
+        </template>
+
+        <!-- Show error if any -->
+        <template if:true={error}>
+            <p class="slds-text-color_error">{error}</p>
+        </template>
+
+        <!-- No reviews fallback -->
+        <template if:true={noReviews}>
+            <p>No reviews available for this financial statement.</p>
+        </template>
+    </lightning-card>
+</template>
